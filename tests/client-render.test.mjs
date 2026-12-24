@@ -256,11 +256,14 @@ test('仓库详情：加载骨架、概览 README、Issues / Pulls 与错误分�
   assert.equal(failed.includes('A friendly repository'), false);
 });
 
-test('GitHubConsole 整页在服务端可渲染，包含样式、搜索框、状态位与发现骨架', () => {
+test('GitHubConsole 默认打开「我的仓库」，首屏给出清晰的加载反馈', () => {
   const html = render(h(T.GitHubConsole, { t, getLocale: () => ({ active: 'zh-CN' }) }));
   assert.match(html, /<style>/);
   assert.match(html, /class="ghl-root"/);
-  assert.match(html, /data-ghl-view="discover"/);
+  assert.match(html, /data-ghl-view="mine"/);
+  assert.match(html, /我的仓库/);
+  assert.match(html, /一眼看清。/);
+  assert.match(html, /正在整理你的仓库…/);
   assert.match(html, /role="search"/);
   assert.match(html, /aria-label="搜索 GitHub 仓库"/);
   assert.match(html, /placeholder="搜索仓库，例如 rust-lang\/rust 或 topic:cli"/);
@@ -270,7 +273,137 @@ test('GitHubConsole 整页在服务端可渲染，包含样式、搜索框、状
   assert.equal(/undefined|\[object Object\]|NaN/.test(html), false);
   const en = render(h(T.GitHubConsole, { t: tEn, getLocale: () => ({ active: 'en-US' }) }));
   assert.match(en, /Search repositories/);
-  assert.match(en, /Wander open source/);
+  assert.match(en, /Gathering your repositories/);
+  assert.match(en, /Your repositories/);
+  assert.match(en, /data-ghl-view="mine"/);
+});
+
+test('我的仓库卡片：公开/私有、最近推送与开放 Issue 状态一目了然', () => {
+  const open = repo({
+    fullName: 'Zirsn/qimu-workbench', name: 'qimu-workbench', owner: 'Zirsn', isPrivate: true,
+    ownerUrl: 'https://github.com/Zirsn', htmlUrl: 'https://github.com/Zirsn/qimu-workbench',
+    issues: {
+      state: 'ok', count: 3, truncated: true,
+      items: [
+        issue({ number: 12, title: 'Window loses state', htmlUrl: 'https://github.com/Zirsn/qimu-workbench/issues/12' }),
+        issue({ number: 9, title: 'Theme request', htmlUrl: 'https://github.com/Zirsn/qimu-workbench/issues/9' }),
+        issue({ number: 8, title: 'Hidden third', htmlUrl: 'https://github.com/Zirsn/qimu-workbench/issues/8' }),
+      ],
+    },
+  });
+  const html = render(h(T.MineRepoCard, { repo: open, t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {} }));
+  assert.match(html, /ghl-mine-card is-attention/);
+  assert.match(html, /data-issue-state="attention"/);
+  assert.match(html, /qimu-workbench/);
+  assert.match(html, /私有/);
+  assert.match(html, /3 个开放 Issue/);
+  assert.match(html, /#12 Window loses state/);
+  assert.match(html, /#9 Theme request/);
+  assert.equal(html.includes('Hidden third'), false);
+  assert.match(html, /查看 Issues/);
+  assert.match(html, /href="https:\/\/github\.com\/Zirsn\/qimu-workbench\/issues\/12"/);
+  assert.equal(html.includes('github.com/octo/hello'), false);
+  assert.match(html, /推送于/);
+  assert.equal(/undefined|\[object Object\]|NaN/.test(html), false);
+
+  const clear = render(h(T.MineRepoCard, {
+    repo: repo({ issues: { state: 'ok', count: 0, items: [], truncated: false } }),
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {},
+  }));
+  assert.match(clear, /ghl-mine-card is-clear/);
+  assert.match(clear, /没有开放 Issue/);
+  assert.equal(clear.includes('查看 Issues'), false);
+  assert.match(clear, /公开/);
+
+  const unreadable = render(h(T.MineRepoCard, {
+    repo: repo({ issues: { state: 'unavailable', count: null, items: [], truncated: false, code: 'RATE_LIMITED' } }),
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {},
+  }));
+  assert.match(unreadable, /ghl-mine-card is-unavailable/);
+  assert.match(unreadable, /Issue 状态暂不可用/);
+  assert.match(unreadable, /仓库仍可正常查看/);
+  assert.match(unreadable, /A friendly repository for rendering/);
+  assert.equal(unreadable.includes('查看 Issues'), false);
+
+  const english = render(h(T.MineRepoCard, {
+    repo: repo({ issues: { state: 'ok', count: 1, items: [issue()], truncated: false } }),
+    t: tEn, locale: 'en-US', onOpen() {}, onOpenIssues() {},
+  }));
+  assert.match(english, /1 open issue/);
+  assert.match(english, /View issues/);
+});
+
+test('我的仓库视图：未登录引导、已登录加载、汇总统计、空态与错误态', () => {
+  const loadingStatus = render(h(T.MineView, {
+    statusRes: { loading: true, data: null, error: null, reload() {} },
+    resource: { loading: false, data: null, error: null, reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(loadingStatus, /正在整理你的仓库…/);
+  assert.match(loadingStatus, /ghl-grid--skeleton/);
+
+  const anonymous = render(h(T.MineView, {
+    statusRes: { loading: false, data: { mode: 'anonymous', viewer: null, tokenConfigured: false }, error: null, reload() {} },
+    resource: { loading: false, data: null, error: null, reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(anonymous, /连接 GitHub 后查看自己的仓库/);
+  assert.match(anonymous, /去开源发现看看/);
+  assert.equal(anonymous.includes('ghl-grid--skeleton'), false);
+
+  const readyStatus = { loading: false, data: { mode: 'authenticated', viewer: { login: 'Zirsn' } }, error: null, reload() {} };
+  const awaitingRepos = render(h(T.MineView, {
+    statusRes: readyStatus,
+    resource: { loading: true, data: null, error: null, reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(awaitingRepos, /@Zirsn/);
+  assert.match(awaitingRepos, /ghl-grid--skeleton/);
+
+  const items = [
+    repo({ fullName: 'Zirsn/has-issues', owner: 'Zirsn', isPrivate: true, issues: { state: 'ok', count: 4, items: [issue()], truncated: false } }),
+    repo({ fullName: 'Zirsn/unavailable', owner: 'Zirsn', issues: { state: 'unavailable', count: null, items: [], truncated: false, code: 'NETWORK_ERROR' } }),
+    repo({ fullName: 'Zirsn/clean', owner: 'Zirsn', issues: { state: 'ok', count: 0, items: [], truncated: false } }),
+  ];
+  const ready = render(h(T.MineView, {
+    statusRes: readyStatus,
+    resource: { loading: false, data: { owner: 'Zirsn', items, limitReached: true }, error: null, reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(ready, /我的仓库/);
+  assert.match(ready, /<strong>3\+<\/strong><span>个仓库<\/span>/);
+  assert.match(ready, /<strong>4\+<\/strong><span>个开放 Issue<\/span>/);
+  assert.match(ready, /<strong>1<\/strong><span>个私有仓库<\/span>/);
+  assert.match(ready, /最近推送/);
+  assert.match(ready, /has-issues/);
+  assert.match(ready, /unavailable/);
+  assert.match(ready, /clean/);
+  assert.match(ready, /最多显示最近推送的 100 个仓库/);
+  assert.equal(/undefined|\[object Object\]|NaN/.test(ready), false);
+
+  const empty = render(h(T.MineView, {
+    statusRes: readyStatus,
+    resource: { loading: false, data: { owner: 'Zirsn', items: [], limitReached: false }, error: null, reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(empty, /还没有自己的仓库/);
+  assert.match(empty, /<strong>0<\/strong><span>个仓库<\/span>/);
+
+  const failed = render(h(T.MineView, {
+    statusRes: readyStatus,
+    resource: { loading: false, data: null, error: Object.assign(new Error('rate'), { code: 'RATE_LIMITED' }), reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(failed, /这一页没有加载成功/);
+  assert.match(failed, /请求配额暂时用尽/);
+
+  const statusFailed = render(h(T.MineView, {
+    statusRes: { loading: false, data: null, error: Object.assign(new Error('offline'), { code: 'NETWORK_ERROR' }), reload() {} },
+    resource: { loading: false, data: null, error: null, reload() {} },
+    t, locale: 'zh-CN', onOpen() {}, onOpenIssues() {}, onDiscover() {},
+  }));
+  assert.match(statusFailed, /这一页没有加载成功/);
+  assert.match(statusFailed, /无法连接工作台服务/);
 });
 
 test('apply 注册语言、左侧入口与主面板，并复用 DSH locale 与 slots 服务', () => {

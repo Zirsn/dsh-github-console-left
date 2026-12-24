@@ -57,6 +57,34 @@ window.__ModuleLoader__.load({
       'discover.risingAction': '看看这批新项目',
       'discover.footnote': '数据来自 GitHub 公共 API · 只读访问 · 不在本机保存浏览记录',
       'discover.emptySection': '暂时没有可展示的项目，稍后再来看看。',
+      'mine.eyebrow': 'MY REPOSITORIES · 个人仓库',
+      'mine.title': '我的仓库，',
+      'mine.titleAccent': '一眼看清。',
+      'mine.subtitle': '最近推送的仓库、访问权限，以及每个仓库的开放 Issue，都安静地收在这一页。',
+      'mine.explore': '去开源发现看看',
+      'mine.statRepos': '个仓库',
+      'mine.statIssues': '个开放 Issue',
+      'mine.statPrivate': '个私有仓库',
+      'mine.listTitle': '最近推送',
+      'mine.listHint': '按最近推送排序 · 每张卡片直接显示开放 Issue',
+      'mine.loading': '正在整理你的仓库…',
+      'mine.emptyTitle': '还没有自己的仓库',
+      'mine.emptyHint': '在 GitHub 创建或导入仓库后，回到这里刷新就能看到。',
+      'mine.limit': '最多显示最近推送的 100 个仓库。',
+      'mine.private': '私有',
+      'mine.public': '公开',
+      'mine.pushed': '推送于 {time}',
+      'mine.issueNone': '没有开放 Issue',
+      'mine.issueOne': '1 个开放 Issue',
+      'mine.issueMany': '{count} 个开放 Issue',
+      'mine.issueUnavailable': 'Issue 状态暂不可用',
+      'mine.issueUnavailableHint': '仓库仍可正常查看，稍后刷新即可重试。',
+      'mine.viewIssues': '查看 Issues',
+      'mine.anonymousTitle': '连接 GitHub 后查看自己的仓库',
+      'mine.anonymousMessage': '还读不到 GitHub 登录信息。请在 DSH 中配置 GitHub 凭据后刷新；匿名模式下仍可搜索仓库和浏览开源发现。',
+      'mine.anonymousAction': '先去开源发现看看',
+      'mine.authPendingTitle': '正在连接 GitHub',
+      'mine.authPendingMessage': '正在确认登录状态与仓库权限，请稍候。',
       'repo.noDescription': '这个仓库还没有填写简介。',
       'repo.view': '查看',
       'repo.openGithub': '在 GitHub 打开',
@@ -121,6 +149,7 @@ window.__ModuleLoader__.load({
       'error.NOT_FOUND': '没有找到这个 GitHub 仓库，它可能是私有的、已改名或被删除。',
       'error.UPSTREAM_ERROR': 'GitHub 暂时不可用，请稍后重试。',
       'error.UNAUTHORIZED': 'GitHub 登录凭据无效，且匿名访问也未获允许。',
+      'error.AUTH_REQUIRED': '需要连接 GitHub 账号才能查看自己的仓库。请在 DSH 中配置 GitHub 凭据后刷新。',
       'error.INVALID_REPO': '仓库名格式不正确，请使用 owner/repository。',
       'error.CLIENT_REQUIRED': '这个请求没有来自 GitHub 控制台界面。',
       'error.INVALID_RESPONSE': 'GitHub 返回了无法识别的内容，请稍后重试。',
@@ -188,6 +217,34 @@ window.__ModuleLoader__.load({
       'discover.risingAction': 'Meet the newcomers',
       'discover.footnote': 'Data from the public GitHub API · read-only · no browsing history kept on this device',
       'discover.emptySection': 'Nothing to show here just yet. Check back soon.',
+      'mine.eyebrow': 'MY REPOSITORIES · PRIVATE WORKSPACE',
+      'mine.title': 'Your repositories,',
+      'mine.titleAccent': 'at a glance.',
+      'mine.subtitle': 'Recently pushed repositories, their visibility and the open issues waiting in each one — in a single calm view.',
+      'mine.explore': 'Explore open source',
+      'mine.statRepos': 'repositories',
+      'mine.statIssues': 'open issues',
+      'mine.statPrivate': 'private repositories',
+      'mine.listTitle': 'Recently pushed',
+      'mine.listHint': 'Sorted by last push · open issue status on every card',
+      'mine.loading': 'Gathering your repositories…',
+      'mine.emptyTitle': 'No repositories of your own yet',
+      'mine.emptyHint': 'Create or import a repository on GitHub, then refresh to see it here.',
+      'mine.limit': 'Showing up to the 100 most recently pushed repositories.',
+      'mine.private': 'Private',
+      'mine.public': 'Public',
+      'mine.pushed': 'pushed {time}',
+      'mine.issueNone': 'No open issues',
+      'mine.issueOne': '1 open issue',
+      'mine.issueMany': '{count} open issues',
+      'mine.issueUnavailable': 'Issue status unavailable',
+      'mine.issueUnavailableHint': 'The repository is still available. Refresh later to retry.',
+      'mine.viewIssues': 'View issues',
+      'mine.anonymousTitle': 'Connect GitHub to see your own repositories',
+      'mine.anonymousMessage': 'No GitHub login is available yet. Add GitHub credentials in DSH and refresh; search and public discovery still work anonymously.',
+      'mine.anonymousAction': 'Explore open source instead',
+      'mine.authPendingTitle': 'Connecting to GitHub',
+      'mine.authPendingMessage': 'Checking your sign-in and repository access…',
       'repo.noDescription': 'This repository has no description yet.',
       'repo.view': 'View',
       'repo.openGithub': 'Open on GitHub',
@@ -252,6 +309,7 @@ window.__ModuleLoader__.load({
       'error.NOT_FOUND': 'This GitHub repository was not found. It may be private, renamed or deleted.',
       'error.UPSTREAM_ERROR': 'GitHub is temporarily unavailable. Please try again shortly.',
       'error.UNAUTHORIZED': 'The GitHub login is not valid, and anonymous access was not allowed either.',
+      'error.AUTH_REQUIRED': 'Connect your GitHub account to see your own repositories. Add GitHub credentials in DSH, then refresh.',
       'error.INVALID_REPO': 'That repository name is not valid. Use owner/repository.',
       'error.CLIENT_REQUIRED': 'That request did not come from the GitHub Console interface.',
       'error.INVALID_RESPONSE': 'GitHub returned something we could not understand. Please try again.',
@@ -310,6 +368,9 @@ window.__ModuleLoader__.load({
       trend: [P('M3 17l6-6 4 4 8-8'), P('M15 7h6v6')],
       globe: [C(12, 12, 8.8), P('M3.3 12h17.4'), P('M12 3.2c2.4 2.5 3.7 5.5 3.7 8.8S14.4 18.3 12 20.8C9.6 18.3 8.3 15.3 8.3 12S9.6 5.7 12 3.2Z')],
       code: [P('m8 8-4 4 4 4'), P('m16 8 4 4-4 4'), P('m13.8 4.5-3.6 15')],
+      folder: [P('M3.5 8.2V6.8a1.8 1.8 0 0 1 1.8-1.8h4.1l2.1 2.4h7.2a1.8 1.8 0 0 1 1.8 1.8v8.8a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8Z')],
+      lock: [P('M6.5 10.5h11a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19v-7a1.5 1.5 0 0 1 1.5-1.5Z'), P('M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7')],
+      check: [P('m4.8 12.5 4.4 4.4L19.2 6.8')],
     };
 
     function Icon(props) {
@@ -543,6 +604,7 @@ window.__ModuleLoader__.load({
 
     const api = {
       status(signal) { return apiRequest('status', {}, signal); },
+      mine(signal, fresh) { return apiRequest('mine', { fresh: fresh ? '1' : '' }, signal); },
       discover(signal, fresh) { return apiRequest('discover', { fresh: fresh ? '1' : '' }, signal); },
       search(options, signal) {
         return apiRequest('search', { q: options.query, sort: options.sort === 'best' ? '' : options.sort, page: options.page, fresh: options.fresh ? '1' : '' }, signal);
@@ -951,6 +1013,165 @@ window.__ModuleLoader__.load({
       );
     }
 
+    /* ------------------------------- mine ------------------------------- */
+
+    function mineIssueLabel(summary, t, locale) {
+      if (summary && summary.state === 'unavailable') return t('mine.issueUnavailable');
+      const count = summary && summary.state === 'ok' ? Math.max(0, Number(summary.count) || 0) : 0;
+      if (count === 0) return t('mine.issueNone');
+      if (count === 1) return t('mine.issueOne');
+      return t('mine.issueMany', { count: fullNumber(count, locale) });
+    }
+
+    function MineRepoCard({ repo, t, locale, onOpen, onOpenIssues }) {
+      const issues = repo.issues || { state: 'ok', count: 0, items: [] };
+      const count = issues.state === 'ok' ? Math.max(0, Number(issues.count) || 0) : null;
+      const tone = issues.state === 'unavailable' ? 'unavailable' : count > 0 ? 'attention' : 'clear';
+      const repoHref = safeHref(repo.htmlUrl) || `https://github.com/${repo.fullName}`;
+      const pushed = repo.pushedAt ? relativeTime(repo.pushedAt, t, locale) : null;
+      const items = Array.isArray(issues.items) ? issues.items.slice(0, 2) : [];
+      return h('article', { className: `ghl-repo-card ghl-mine-card is-${tone}`, 'data-issue-state': tone },
+        h('div', { className: 'ghl-card-head' },
+          h(Monogram, { owner: repo.owner, name: repo.name }),
+          h('div', { className: 'ghl-card-identity' },
+            h('span', { className: 'ghl-card-owner' }, repo.owner || '\u00a0'),
+            h('button', { type: 'button', className: 'ghl-card-title', onClick: () => onOpen(repo.fullName), title: repo.fullName }, repo.name),
+          ),
+          h(External, { href: repoHref, className: 'ghl-card-ext', title: t('repo.externalTitle') }, h(Icon, { name: 'external', size: 14 })),
+        ),
+        h('p', { className: 'ghl-card-desc' }, repo.description || t('repo.noDescription')),
+        h('div', { className: 'ghl-mine-meta' },
+          h('span', { className: `ghl-visibility ${repo.isPrivate ? 'is-private' : 'is-public'}` },
+            h(Icon, { name: repo.isPrivate ? 'lock' : 'book', size: 11 }),
+            t(repo.isPrivate ? 'mine.private' : 'mine.public'),
+          ),
+          pushed ? h('span', { className: 'ghl-mine-pushed', title: fullDate(repo.pushedAt, locale) },
+            h(Icon, { name: 'clock', size: 12 }), t('mine.pushed', { time: pushed }),
+          ) : null,
+        ),
+        h('div', { className: `ghl-issue-summary is-${tone}`, role: 'group', 'aria-label': mineIssueLabel(issues, t, locale) },
+          h('span', { className: 'ghl-issue-summary-icon' },
+            h(Icon, { name: tone === 'attention' ? 'issue' : tone === 'unavailable' ? 'alert' : 'check', size: 15 }),
+          ),
+          h('div', { className: 'ghl-issue-summary-body' },
+            h('div', { className: 'ghl-issue-summary-head' },
+              h('strong', null, mineIssueLabel(issues, t, locale)),
+              count > 0 ? h('button', { type: 'button', className: 'ghl-issue-link', onClick: () => onOpenIssues(repo.fullName) },
+                t('mine.viewIssues'), h(Icon, { name: 'arrowRight', size: 11 }),
+              ) : null,
+            ),
+            tone === 'unavailable'
+              ? h('span', { className: 'ghl-issue-hint' }, t('mine.issueUnavailableHint'))
+              : items.length ? h('ul', { className: 'ghl-mine-issue-titles' },
+                items.map((issue) => {
+                  const label = `#${issue.number} ${issue.title}`;
+                  const href = safeHref(issue.htmlUrl);
+                  return h('li', { key: issue.number || issue.htmlUrl || label },
+                    href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer', title: label }, label) : h('span', { title: label }, label),
+                  );
+                }),
+              ) : count > 0 ? h('span', { className: 'ghl-issue-hint' }, t('mine.viewIssues')) : null,
+          ),
+        ),
+        h('footer', { className: 'ghl-card-foot' },
+          h('div', { className: 'ghl-card-meta' },
+            repo.language ? h('span', { className: 'ghl-meta-item' }, h(LanguageDot, { language: repo.language }), repo.language) : null,
+            h('span', { className: 'ghl-meta-item', title: t('stats.stars') }, h(Icon, { name: 'star', size: 13 }), compactNumber(repo.stars, locale)),
+            h('span', { className: 'ghl-meta-item', title: t('stats.forks') }, h(Icon, { name: 'fork', size: 13 }), compactNumber(repo.forks, locale)),
+          ),
+          h('button', { type: 'button', className: 'ghl-text-btn', onClick: () => onOpen(repo.fullName), 'aria-label': `${t('repo.view')} ${repo.fullName}` },
+            t('repo.view'), h(Icon, { name: 'arrowRight', size: 13 }),
+          ),
+        ),
+      );
+    }
+
+    function MineHero({ owner, items, limitReached, t, locale, onDiscover }) {
+      const known = Array.isArray(items);
+      const list = known ? items : [];
+      const issueTotal = list.reduce((sum, repo) => sum + (repo.issues && repo.issues.state === 'ok' ? Math.max(0, Number(repo.issues.count) || 0) : 0), 0);
+      const unavailable = list.filter((repo) => repo.issues && repo.issues.state === 'unavailable').length;
+      const privateCount = list.filter((repo) => repo.isPrivate).length;
+      const repoValue = known ? `${fullNumber(list.length, locale)}${limitReached ? '+' : ''}` : '—';
+      const issueValue = known ? `${fullNumber(issueTotal, locale)}${unavailable ? '+' : ''}` : '—';
+      return h('section', { className: 'ghl-mine-hero' },
+        h('div', { className: 'ghl-mine-hero-copy' },
+          h('p', { className: 'ghl-eyebrow' }, t('mine.eyebrow'), owner ? ` · @${owner}` : ''),
+          h('h1', null, t('mine.title'), h('em', null, t('mine.titleAccent'))),
+          h('p', { className: 'ghl-lede' }, t('mine.subtitle')),
+          h('button', { type: 'button', className: 'ghl-link-btn ghl-mine-explore', onClick: onDiscover },
+            t('mine.explore'), h(Icon, { name: 'arrowRight', size: 13 }),
+          ),
+        ),
+        h('div', { className: 'ghl-mine-stats', role: 'group', 'aria-label': t('mine.eyebrow') },
+          h('div', { className: 'ghl-mine-stat' },
+            h('strong', null, repoValue),
+            h('span', null, t('mine.statRepos')),
+          ),
+          h('div', { className: `ghl-mine-stat${issueTotal > 0 ? ' is-warm' : ''}` },
+            h('strong', null, issueValue),
+            h('span', null, t('mine.statIssues')),
+          ),
+          h('div', { className: 'ghl-mine-stat' },
+            h('strong', null, known ? fullNumber(privateCount, locale) : '—'),
+            h('span', null, t('mine.statPrivate')),
+          ),
+        ),
+      );
+    }
+
+    function MineView({ resource, statusRes, t, locale, onOpen, onOpenIssues, onDiscover }) {
+      const status = statusRes || {};
+      const access = status.data || null;
+      const checking = !access && Boolean(status.loading);
+      if (!access && !checking && status.error) {
+        return h('div', { className: 'ghl-page ghl-page--mine' },
+          h(StatePanel, {
+            tone: 'error', icon: 'wifiOff', title: t('error.pageFailed'), message: describeError(status.error, t, locale),
+            actionLabel: t('common.retry'), onAction: status.reload,
+          }),
+        );
+      }
+      if (checking) {
+        return h('div', { className: 'ghl-page ghl-page--mine' },
+          h(MineHero, { owner: '', items: null, limitReached: false, t, locale, onDiscover }),
+          h(SkeletonGrid, { count: 3, label: t('mine.loading') }),
+        );
+      }
+      if (!access || access.mode !== 'authenticated') {
+        return h('div', { className: 'ghl-page ghl-page--mine' },
+          h(MineHero, { owner: '', items: null, limitReached: false, t, locale, onDiscover }),
+          h(StatePanel, {
+            icon: 'lock', title: t('mine.anonymousTitle'), message: t('mine.anonymousMessage'),
+            actionLabel: t('mine.anonymousAction'), onAction: onDiscover,
+          }),
+        );
+      }
+      const data = resource.data;
+      const items = data && Array.isArray(data.items) ? data.items : [];
+      const loading = resource.loading && !data;
+      const owner = data && data.owner ? data.owner : access.viewer && access.viewer.login ? access.viewer.login : '';
+      return h('div', { className: 'ghl-page ghl-page--mine' },
+        h(MineHero, { owner, items: data ? items : null, limitReached: Boolean(data && data.limitReached), t, locale, onDiscover }),
+        loading ? h(SkeletonGrid, { count: 3, label: t('mine.loading') }) : null,
+        !loading && resource.error ? h(StatePanel, {
+          tone: 'error', icon: 'wifiOff', title: t('error.pageFailed'), message: describeError(resource.error, t, locale),
+          actionLabel: t('common.retry'), onAction: resource.reload,
+        }) : null,
+        !loading && data && !items.length ? h(StatePanel, {
+          icon: 'folder', title: t('mine.emptyTitle'), message: t('mine.emptyHint'),
+          actionLabel: t('common.retry'), onAction: resource.reload,
+        }) : null,
+        !loading && data && items.length ? h('section', { 'aria-label': t('mine.listTitle') },
+          h(SectionHead, { icon: 'folder', title: t('mine.listTitle'), hint: t('mine.listHint') }),
+          h('div', { className: 'ghl-grid ghl-mine-grid' },
+            items.map((repo) => h(MineRepoCard, { key: repo.fullName, repo, t, locale, onOpen, onOpenIssues })),
+          ),
+          data.limitReached ? h('div', { className: 'ghl-footnote' }, h(Icon, { name: 'globe', size: 13 }), h('span', null, t('mine.limit'))) : null,
+        ) : null,
+      );
+    }
+
     /* ------------------------------ search ------------------------------ */
 
     const SORT_VALUES = ['best', 'stars', 'forks', 'updated'];
@@ -1214,15 +1435,16 @@ window.__ModuleLoader__.load({
         keyRef.current += 1;
         return keyRef.current;
       };
-      const [view, setView] = useState({ name: 'discover', key: 1 });
+      const [view, setView] = useState({ name: 'mine', key: 1 });
       const [reloadKey, setReloadKey] = useState(0);
       const [queryInput, setQueryInput] = useState('');
-      const [lastSearch, setLastSearch] = useState(null);
+      const [returnView, setReturnView] = useState({ name: 'mine' });
       const [tab, setTab] = useState('overview');
       const [controls, setControls] = useState({ state: 'open', page: 1 });
       const inputRef = useRef(null);
       const scrollRef = useRef(null);
 
+      const isMine = view.name === 'mine';
       const isDiscover = view.name === 'discover';
       const isSearch = view.name === 'search';
       const isRepo = view.name === 'repo';
@@ -1230,6 +1452,10 @@ window.__ModuleLoader__.load({
 
       const statusRes = useResource(
         (signal) => api.status(signal), `status:${reloadKey}`, [reloadKey], true,
+      );
+      const mineEnabled = isMine && Boolean(statusRes.data && statusRes.data.mode === 'authenticated');
+      const mineRes = useResource(
+        (signal) => api.mine(signal, fresh), `mine:${reloadKey}`, [reloadKey], mineEnabled,
       );
       const discoverRes = useResource(
         (signal) => api.discover(signal, fresh), `discover:${reloadKey}`, [reloadKey], isDiscover,
@@ -1278,6 +1504,12 @@ window.__ModuleLoader__.load({
         setView({ name: 'discover', key: nextKey() });
       };
 
+      const openMine = () => {
+        setTab('overview');
+        setControls({ state: 'open', page: 1 });
+        setView({ name: 'mine', key: nextKey() });
+      };
+
       const startSearch = (raw) => {
         const query = String(raw || '').trim();
         if (!query) {
@@ -1288,34 +1520,44 @@ window.__ModuleLoader__.load({
         setTab('overview');
         setControls({ state: 'open', page: 1 });
         const next = { name: 'search', query, sort: 'best', page: 1, key: nextKey() };
-        setLastSearch(next);
         setView(next);
       };
 
-      const openRepo = (fullName) => {
-        setTab('overview');
+      const openRepo = (fullName, initialTab = 'overview') => {
+        if (view.name !== 'repo') {
+          setReturnView(view.name === 'search'
+            ? { name: 'search', query: view.query, sort: view.sort, page: view.page }
+            : view.name === 'discover' ? { name: 'discover' } : { name: 'mine' });
+        }
+        setTab(['overview', 'issues', 'pulls'].includes(initialTab) ? initialTab : 'overview');
         setControls({ state: 'open', page: 1 });
         setView({ name: 'repo', repo: fullName, key: nextKey() });
       };
 
       const backFromRepo = () => {
-        if (lastSearch) setView({ ...lastSearch, key: nextKey() });
-        else openDiscover();
+        if (returnView.name === 'search' && returnView.query) {
+          setTab('overview');
+          setControls({ state: 'open', page: 1 });
+          setView({ ...returnView, key: nextKey() });
+        } else if (returnView.name === 'discover') {
+          openDiscover();
+        } else {
+          openMine();
+        }
       };
 
       const updateSearch = (patch) => {
         if (view.name !== 'search') return;
         const next = { ...view, ...patch, key: nextKey() };
-        setLastSearch(next);
         setView(next);
       };
 
       const handleRefresh = () => {
         setReloadKey((value) => value + 1);
-        if (view.name !== 'discover') {
-          const next = { ...view, key: nextKey() };
-          if (next.name === 'search') setLastSearch(next);
-          setView(next);
+        if (view.name === 'mine') {
+          setView({ ...view, key: nextKey() });
+        } else if (view.name !== 'discover') {
+          setView({ ...view, key: nextKey() });
         }
       };
 
@@ -1348,10 +1590,15 @@ window.__ModuleLoader__.load({
           limit: statusInfo.rate.limit === null || statusInfo.rate.limit === undefined ? '—' : statusInfo.rate.limit,
         })}`.trim();
       }
-      const busy = statusRes.loading || (isDiscover ? discoverRes.loading : isSearch ? searchRes.loading : (repoRes.loading || readmeRes.loading || listRes.loading));
+      const busy = statusRes.loading || (isMine ? mineRes.loading : isDiscover ? discoverRes.loading : isSearch ? searchRes.loading : (repoRes.loading || readmeRes.loading || listRes.loading));
 
       let content = null;
-      if (isDiscover) {
+      if (isMine) {
+        content = h(MineView, {
+          resource: mineRes, statusRes, t, locale, onOpen: openRepo,
+          onOpenIssues: (fullName) => openRepo(fullName, 'issues'), onDiscover: openDiscover,
+        });
+      } else if (isDiscover) {
         content = h(DiscoverView, { resource: discoverRes, t, locale, onOpen: openRepo, onSearch: startSearch });
       } else if (isSearch) {
         content = h(SearchView, {
@@ -1371,7 +1618,7 @@ window.__ModuleLoader__.load({
         h('style', { key: 'ghl-style' }, CSS),
         h('div', { className: 'ghl-root', 'data-ghl-root': '', 'data-ghl-view': view.name },
           h('header', { className: 'ghl-header' },
-            h('button', { type: 'button', className: 'ghl-brand', onClick: openDiscover, title: t('entry.label') },
+            h('button', { type: 'button', className: 'ghl-brand', onClick: openMine, title: t('entry.label') },
               h('span', { className: 'ghl-brand-mark' }, h(BrandMark, { size: 23 })),
               h('span', { className: 'ghl-brand-name' }, t('entry.label')),
             ),
@@ -1844,6 +2091,128 @@ a.ghl-issue-title:hover { color: var(--ghl-accent-ink); text-decoration: underli
 .ghl-skel-issue:last-child { border-bottom: none; }
 .ghl-skel--round { width: 26px; height: 26px; border-radius: 8px; }
 
+/* My repositories */
+.ghl-page--mine { padding-top: 28px; }
+.ghl-mine-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 26px;
+  margin-bottom: 25px;
+  padding: 26px 30px;
+  overflow: hidden;
+  border: 1px solid var(--ghl-border);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 160% at 95% 10%, color-mix(in srgb, var(--ghl-accent) 13%, transparent), transparent 58%),
+    linear-gradient(135deg, color-mix(in srgb, var(--ghl-accent-soft) 45%, var(--ghl-layer1)), var(--ghl-layer1) 67%);
+  box-shadow: var(--ghl-shadow);
+}
+.ghl-mine-hero::after {
+  content: "";
+  position: absolute;
+  right: -54px;
+  top: -88px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid var(--ghl-accent-line);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px color-mix(in srgb, var(--ghl-accent) 4%, transparent), 0 0 0 56px color-mix(in srgb, var(--ghl-accent) 2.5%, transparent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.ghl-mine-hero-copy { position: relative; z-index: 1; min-width: 0; max-width: 600px; }
+.ghl-mine-hero h1 {
+  margin: 0 0 10px;
+  color: var(--ghl-text);
+  font-family: var(--ghl-serif);
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+.ghl-mine-hero h1 em { font-style: normal; color: var(--ghl-accent-ink); }
+.ghl-mine-hero .ghl-lede { margin: 0 0 15px; max-width: 500px; color: var(--ghl-muted); font-size: 13px; line-height: 1.8; }
+.ghl-mine-explore { margin-left: 0; padding: 0; font-size: 11.5px; }
+.ghl-mine-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(86px, auto));
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--ghl-border) 88%, transparent);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--ghl-layer1) 82%, transparent);
+  box-shadow: 0 10px 28px -23px rgba(15, 23, 42, 0.35);
+}
+.ghl-mine-stat { padding: 13px 17px; border-left: 1px solid var(--ghl-border); }
+.ghl-mine-stat:first-child { border-left: none; }
+.ghl-mine-stat strong {
+  display: block;
+  color: var(--ghl-text);
+  font-family: var(--ghl-serif);
+  font-size: 25px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ghl-mine-stat span { display: block; margin-top: 4px; color: var(--ghl-muted); font-size: 10.5px; line-height: 1.45; white-space: nowrap; }
+.ghl-mine-stat.is-warm strong { color: color-mix(in srgb, #e7a440 55%, var(--ghl-text)); }
+.ghl-mine-card .ghl-card-desc { -webkit-line-clamp: 2; }
+.ghl-mine-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 10px; color: var(--ghl-muted); font-size: 10.5px; line-height: 1.5; }
+.ghl-visibility {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--ghl-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ghl-layer2) 60%, transparent);
+  color: var(--ghl-muted);
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+.ghl-visibility.is-private { border-color: var(--ghl-accent-line); background: var(--ghl-accent-soft); color: var(--ghl-accent-ink); }
+.ghl-mine-pushed { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ghl-issue-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--ghl-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ghl-layer2) 48%, transparent);
+}
+.ghl-issue-summary-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--ghl-muted);
+}
+.ghl-issue-summary.is-attention { border-color: color-mix(in srgb, #e7a440 32%, var(--ghl-border)); background: color-mix(in srgb, #e7a440 8%, var(--ghl-layer1)); }
+.ghl-issue-summary.is-attention .ghl-issue-summary-icon { background: color-mix(in srgb, #e7a440 15%, transparent); color: color-mix(in srgb, #e7a440 58%, var(--ghl-text)); }
+.ghl-issue-summary.is-clear .ghl-issue-summary-icon { background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #2d9d62) 12%, transparent); color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #2d9d62) 72%, var(--ghl-text)); }
+.ghl-issue-summary.is-unavailable .ghl-issue-summary-icon { background: color-mix(in srgb, var(--dsw-alias-state-error-primary, #b84a4a) 10%, transparent); color: var(--dsw-alias-state-error-primary, #b84a4a); }
+.ghl-issue-summary-body { min-width: 0; flex: 1; }
+.ghl-issue-summary-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; }
+.ghl-issue-summary-head strong { color: var(--ghl-text); font-size: 11.5px; font-weight: 650; line-height: 1.6; }
+.ghl-issue-summary.is-attention .ghl-issue-summary-head strong { color: color-mix(in srgb, #e7a440 46%, var(--ghl-text)); }
+.ghl-issue-link { display: inline-flex; align-items: center; gap: 2px; color: var(--ghl-accent-ink); font-size: 10.5px; font-weight: 600; }
+.ghl-issue-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ghl-mine-issue-titles { display: flex; flex-direction: column; gap: 2px; margin: 5px 0 0; list-style: none; }
+.ghl-mine-issue-titles li { min-width: 0; }
+.ghl-mine-issue-titles a, .ghl-mine-issue-titles span { display: block; overflow: hidden; color: var(--ghl-muted); font-size: 11px; line-height: 1.55; text-overflow: ellipsis; white-space: nowrap; }
+.ghl-mine-issue-titles a:hover { color: var(--ghl-accent-ink); }
+.ghl-issue-hint { display: block; margin-top: 3px; color: var(--ghl-muted); font-size: 10.5px; line-height: 1.55; }
+
 /* Motion + responsive container queries */
 @keyframes ghl-spin { to { transform: rotate(360deg); } }
 @keyframes ghl-shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
@@ -1906,6 +2275,20 @@ a.ghl-issue-title:hover { color: var(--ghl-accent-ink); text-decoration: underli
   .ghl-view-head { align-items: flex-start; flex-direction: column; gap: 11px; }
   .ghl-md-table { font-size: 11px; }
 }
+@container ghl (max-width: 960px) {
+  .ghl-mine-hero { align-items: stretch; flex-direction: column; gap: 19px; }
+  .ghl-mine-stats { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ghl-mine-stat { padding: 12px 16px; }
+}
+@container ghl (max-width: 520px) {
+  .ghl-mine-hero { margin-bottom: 21px; padding: 22px 19px; border-radius: 18px; }
+  .ghl-mine-hero h1 { font-size: 28px; }
+  .ghl-mine-hero .ghl-lede { font-size: 12.5px; }
+  .ghl-mine-explore { margin-left: 0; }
+  .ghl-mine-stat { padding: 10px 11px; }
+  .ghl-mine-stat strong { font-size: 22px; }
+  .ghl-mine-stat span { font-size: 9.5px; white-space: normal; }
+}
 @media (prefers-reduced-motion: reduce) {
   .ghl-root *, .ghl-root *::before, .ghl-root *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
@@ -1934,7 +2317,7 @@ a.ghl-issue-title:hover { color: var(--ghl-accent-ink); text-decoration: underli
       apply,
       __test: {
         GH: { ZH, EN, CSS }, apply,
-        GitHubConsole, DiscoverView, SearchView, RepoView, IssuesPanel, ReadmePanel, IssueRow,
+        GitHubConsole, MineView, MineRepoCard, MineHero, DiscoverView, SearchView, RepoView, IssuesPanel, ReadmePanel, IssueRow,
         MiniMarkdown, StatePanel, SkeletonGrid, SidebarGlyph, RepoCard, BrandMark, HeroConstellation,
         parseMarkdownBlocks, renderInline, relativeTime, localeTagOf, safeHref, formatSize, compactNumber,
       },

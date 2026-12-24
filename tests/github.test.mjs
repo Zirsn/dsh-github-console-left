@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   GitHubClient, GitHubError, parseRepo, mapRate, mapRepo, mapIssue,
   normalizeSearchQuery, normalizePage, README_LIMIT, SEARCH_PAGE_SIZE, ISSUE_PAGE_SIZE,
+  MINE_REPO_LIMIT, MINE_ISSUE_PREVIEW,
 } from '../lib/github.js';
 
 const NOW = Date.UTC(2026, 0, 15, 8, 0, 0);
@@ -374,4 +375,113 @@ test('repo / readme / issues 的数据整形与边界', async () => {
   assert.equal(pulls.items[0].kind, 'pull');
   assert.equal(pulls.hasNext, false);
   assert.equal(requested.some((url) => url.pathname === '/search/issues'), false);
+});
+
+test('mine 需要登录，只读取自己的仓库并汇总开放的 Issue', async () => {
+  const anon = new GitHubClient({ fetchImpl: async () => { throw new Error('must not fetch'); } });
+  await assert.rejects(anon.mine(), (error) => error instanceof GitHubError && error.code === 'AUTH_REQUIRED' && error.status === 401);
+
+  const calls = [];
+  const rawIssues = [
+    { number: 11, title: 'Crash on launch', state: 'open', user: { login: 'alice' }, labels: [], comments: 2, html_url: 'https://github.com/Zirsn/alpha/issues/11' },
+    { number: 12, title: 'A pull request', state: 'open', pull_request: { url: 'https://api.github.com/x' } },
+  ];
+  const client = new GitHubClient({
+    tokenReader: async () => 'fine-token',
+    now: () => NOW,
+    fetchImpl: async (url, init) => {
+      const parsed = new URL(url);
+      calls.push({ url: parsed, auth: init.headers.authorization });
+      if (parsed.pathname === '/user') return reply(200, { login: 'Zirsn', html_url: 'https://github.com/Zirsn' });
+      if (parsed.pathname === '/user/repos') {
+        return reply(200, [
+          rawRepo({ full_name: 'Zirsn/alpha', name: 'alpha', owner: { login: 'Zirsn' }, open_issues_count: 2, pushed_at: '2026-01-14T00:00:00Z' }),
+          rawRepo({ full_name: 'Zirsn/quiet', name: 'quiet', owner: { login: 'Zirsn' }, open_issues_count: 0, private: true, pushed_at: '2026-01-12T00:00:00Z' }),
+          rawRepo({ full_name: 'Zirsn/broken', name: 'broken', owner: { login: 'Zirsn' }, open_issues_count: 5, pushed_at: '2026-01-11T00:00:00Z' }),
+          rawRepo({ full_name: 'Zirsn/empty-count', name: 'empty-count', owner: { login: 'Zirsn' }, open_issues_count: 4 }),
+        ]);
+      }
+      if (parsed.pathname === '/search/issues') {
+        const q = parsed.searchParams.get('q');
+        if (q === 'repo:Zirsn/alpha is:issue is:open') return reply(200, { total_count: 2, items: rawIssues });
+        if (q === 'repo:Zirsn/broken is:issue is:open') {
+          return reply(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-limit': '5000', 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1700000000' });
+        }
+        if (q === 'repo:Zirsn/empty-count is:issue is:open') return reply(200, { total_count: 0, items: [] });
+      }
+      return reply(404, { message: 'Not Found' });
+    },
+  });
+
+  const first = await client.mine();
+  assert.equal(first.owner, 'Zirsn');
+  assert.equal(first.generatedAt, '2026-01-15T08:00:00.000Z');
+  assert.equal(first.cached, false);
+  assert.equal(first.limitReached, false);
+  assert.deepEqual(first.items.map((item) => item.fullName), ['Zirsn/alpha', 'Zirsn/quiet', 'Zirsn/broken', 'Zirsn/empty-count']);
+  assert.equal(first.items[1].isPrivate, true);
+
+  const listCall = calls.find((call) => call.url.pathname === '/user/repos');
+  assert.equal(listCall.url.searchParams.get('affiliation'), 'owner');
+  assert.equal(listCall.url.searchParams.get('visibility'), 'all');
+  assert.equal(listCall.url.searchParams.get('sort'), 'pushed');
+  assert.equal(listCall.url.searchParams.get('direction'), 'desc');
+  assert.equal(listCall.url.searchParams.get('per_page'), String(MINE_REPO_LIMIT));
+  assert.equal(listCall.auth, 'Bearer fine-token');
+
+  const [alpha, quiet, broken, emptyCount] = first.items;
+  assert.equal(alpha.issues.state, 'ok');
+  assert.equal(alpha.issues.count, 2);
+  assert.equal(alpha.issues.items.length, 1);
+  assert.equal(alpha.issues.items[0].number, 11);
+  assert.equal(alpha.issues.truncated, true);
+  assert.deepEqual(quiet.issues, { state: 'ok', count: 0, items: [], truncated: false });
+  assert.equal(broken.issues.state, 'unavailable');
+  assert.equal(broken.issues.count, null);
+  assert.equal(broken.issues.code, 'RATE_LIMITED');
+  assert.equal(broken.description, 'A friendly test repository');
+  assert.equal(emptyCount.issues.state, 'ok');
+  assert.equal(emptyCount.issues.count, 0);
+
+  const searchCalls = calls.filter((call) => call.url.pathname === '/search/issues');
+  assert.equal(searchCalls.some((call) => call.url.searchParams.get('q').includes('quiet')), false);
+  assert.equal(searchCalls.every((call) => call.url.searchParams.get('per_page') === String(MINE_ISSUE_PREVIEW)), true);
+  assert.equal(searchCalls.every((call) => call.url.searchParams.get('sort') === 'updated'), true);
+
+  const before = calls.length;
+  const second = await client.mine();
+  assert.equal(second.cached, true);
+  // 失败的单仓 Issue 查询不会被负缓存，列表本身仍来自缓存。
+  assert.equal(calls.length, before + 1);
+  assert.equal(calls.at(-1).url.pathname, '/search/issues');
+  assert.equal(calls.at(-1).url.searchParams.get('q'), 'repo:Zirsn/broken is:issue is:open');
+  const freshStart = calls.length;
+  const fresh = await client.mine(true);
+  assert.equal(fresh.cached, false);
+  const freshPaths = calls.slice(freshStart).map((call) => call.url.pathname);
+  assert.equal(freshPaths.filter((path) => path === '/user/repos').length, 1);
+  assert.equal(freshPaths.filter((path) => path === '/search/issues').length, 3);
+});
+
+test('mine 最多返回 100 个仓库，且没有开放 Issue 时无需额外搜索', async () => {
+  let searches = 0;
+  const raw = Array.from({ length: MINE_REPO_LIMIT + 1 }, (_, index) => rawRepo({
+    full_name: `Zirsn/repo-${index}`, name: `repo-${index}`, owner: { login: 'Zirsn' }, open_issues_count: 0,
+  }));
+  const client = new GitHubClient({
+    tokenReader: async () => 'fine-token',
+    now: () => NOW,
+    fetchImpl: async (url) => {
+      const path = new URL(url).pathname;
+      if (path === '/user') return reply(200, { login: 'Zirsn' });
+      if (path === '/user/repos') return reply(200, raw);
+      if (path === '/search/issues') { searches += 1; return reply(200, { total_count: 0, items: [] }); }
+      return reply(404, { message: 'Not Found' });
+    },
+  });
+  const result = await client.mine();
+  assert.equal(result.items.length, MINE_REPO_LIMIT);
+  assert.equal(result.limitReached, true);
+  assert.equal(result.items.every((item) => item.issues.state === 'ok' && item.issues.count === 0), true);
+  assert.equal(searches, 0);
 });

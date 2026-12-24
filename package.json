@@ -1,11 +1,11 @@
 {
   "name": "dsh-github-console-left",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A quiet, read-only GitHub explorer for the DeepSeek Harness sidebar: real repositories, README previews, issues and pull requests.",
   "type": "module",
   "main": "lib/index.js",
   "icon": "icon.svg",
-  "license": "MIT",
+  "license": "LGPL-3.0-only",
   "author": "Zirsn",
   "homepage": "https://github.com/Zirsn/dsh-github-console-left",
   "repository": {
@@ -38,6 +38,7 @@
     "icon.svg",
     "README.md",
     "LICENSE",
+    "COPYING",
     "cordis.patch.yml"
   ],
   "scripts": {

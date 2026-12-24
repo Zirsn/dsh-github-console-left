@@ -32,6 +32,7 @@ function fakeClient(options = {}) {
   const calls = [];
   const handlers = {
     async status() { calls.push(['status']); return { marker: 'status' }; },
+    async mine(fresh) { calls.push(['mine', fresh]); return { marker: 'mine' }; },
     async discover(fresh) { calls.push(['discover', fresh]); return { marker: 'discover' }; },
     async search(params, fresh) { calls.push(['search', params, fresh]); return { marker: 'search' }; },
     async repo(repo, fresh) { calls.push(['repo', repo, fresh]); return { marker: 'repo' }; },
@@ -41,14 +42,14 @@ function fakeClient(options = {}) {
   return { calls, client: Object.assign(handlers, options.override || {}) };
 }
 
-test('模块元数据与六条精确路由声明', () => {
+test('模块元数据与七条精确路由声明', () => {
   const { client } = fakeClient();
   const routes = routeDefinitions(client);
   assert.equal(name, 'github-console-left');
   assert.deepEqual(inject, ['webServer']);
   assert.equal(ROUTE_PREFIX, '/github-console-left/api');
   assert.deepEqual(routes.map((route) => route.path), [
-    `${ROUTE_PREFIX}/status`, `${ROUTE_PREFIX}/discover`, `${ROUTE_PREFIX}/search`,
+    `${ROUTE_PREFIX}/status`, `${ROUTE_PREFIX}/mine`, `${ROUTE_PREFIX}/discover`, `${ROUTE_PREFIX}/search`,
     `${ROUTE_PREFIX}/repo`, `${ROUTE_PREFIX}/readme`, `${ROUTE_PREFIX}/issues`,
   ]);
   for (const route of routes) {
@@ -58,12 +59,12 @@ test('模块元数据与六条精确路由声明', () => {
   }
 });
 
-test('六个只读接口正确转发参数并包装 ok 信封', async () => {
+test('七个只读接口正确转发参数并包装 ok 信封', async () => {
   const { calls, client } = fakeClient();
   const routes = routeDefinitions(client);
   const byPath = Object.fromEntries(routes.map((route) => [route.path.split('/').pop(), route]));
   for (const [key, url] of [
-    ['status', '/'], ['discover', '/?fresh=1'], ['search', '/?q=react&sort=stars&page=2&fresh=1'],
+    ['status', '/'], ['mine', '/?fresh=1'], ['discover', '/?fresh=1'], ['search', '/?q=react&sort=stars&page=2&fresh=1'],
     ['repo', '/?repo=octo%2Fhello&fresh=1'], ['readme', '/?repo=octo%2Fhello'], ['issues', '/?repo=octo%2Fhello&kind=pulls&state=closed&page=3'],
   ]) {
     const { res, json } = await invoke(byPath[key], { url });
@@ -75,6 +76,7 @@ test('六个只读接口正确转发参数并包装 ok 信封', async () => {
   }
   assert.deepEqual(calls, [
     ['status'],
+    ['mine', true],
     ['discover', true],
     ['search', { q: 'react', page: '2', sort: 'stars' }, true],
     ['repo', 'octo/hello', true],
@@ -159,7 +161,7 @@ test('createTokenReader 仅读取 DSH 凭据库中的 api-key 记录，任何失
   assert.equal(await failingRead(), '');
 });
 
-test('apply 注册六条路由并返回使用真实客户端和令牌读取器的实例', async () => {
+test('apply 注册七条路由并返回使用真实客户端和令牌读取器的实例', async () => {
   const registered = [];
   const effects = [];
   const ctx = {
@@ -187,8 +189,8 @@ test('apply 注册六条路由并返回使用真实客户端和令牌读取器�
     const client = apply(ctx, { timeoutMs: 25 });
     assert.ok(client instanceof GitHubClient);
     assert.equal(client.timeoutMs, 25);
-    assert.equal(registered.length, 6);
-    assert.equal(effects.length, 6);
+    assert.equal(registered.length, 7);
+    assert.equal(effects.length, 7);
     assert.equal(effects[0], 'github-console-left: /github-console-left/api/status');
     const statusRoute = registered[0];
     const { res, json } = await invoke(statusRoute);
