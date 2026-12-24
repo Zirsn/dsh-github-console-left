@@ -1,0 +1,5 @@
+# GitHub 控制台：host 半提供只读 GitHub 代理接口，client 半提供侧栏入口与主面板。
+- insert:
+    - id: github-console-left
+      name: "dsh-github-console-left"
+      config: {}
