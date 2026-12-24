@@ -52,7 +52,8 @@ git clone https://github.com/Zirsn/dsh-github-console-left.git
 cd dsh-github-console-left
 npm ci
 npm test
-dsh plugin --profile desktop add file:(Get-Location).Path
+$pluginPath = (Get-Location).Path.Replace('\', '/')
+dsh plugin --profile desktop add "file:$pluginPath"
 ```
 
 修改 `client/client.js` 后需要重新安装（或把改动同步到配置档 `node_modules/dsh-github-console-left` 中）并重启 DSH。DSH 插件管理器安装的是源码副本，而不是指向工作目录的符号链接。
